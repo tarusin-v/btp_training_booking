@@ -1,0 +1,105 @@
+### Get Service document
+http://localhost:4004/odata/v4/CatalogService/
+
+###Service metadata document - $metadata
+http://localhost:4004/odata/v4/CatalogService/$metadata
+
+###GET All Employee Data - SELECT * FROM employees
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+
+###Count All Employees - SELECT COUNT(*) FROM employees
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/$count
+
+###GET Single Employee by Key - SELECT SINGLE * FROM emp WHERE ID =''
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/02BD2137-0890-1EEA-A6C2-BB55C19787FB
+
+###Pagination - load data chunk by chunk like yt
+###SELECT * UPTO n ROWS FROM emp
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$top=3&$skip=2
+
+###Filtering of data
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter=bankName eq 'My Bank of New York'
+
+###Filter by a pattern search
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter=contains(nameFirst,'Su')
+
+###POST - Create new employee
+POST http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+Content-Type: application/json
+
+{
+      "nameFirst": "Chistiano",
+      "nameMiddle": null,
+      "nameLast": "Ronaldo",
+      "nameInitials": null,
+      "sex": "M",
+      "language": "E",
+      "phoneNumber": null,
+      "email": "chistiano@booking.com",
+      "loginName": "RONALDO",
+      "Currency_code": "EUR",
+      "salaryAmount": "76239.00",
+      "accountNumber": "9988776655",
+      "bankId": "121000358",
+      "bankName": "My Bank of San Francisco"
+    }
+
+@empkey=ee24af6a-52f1-467c-a196-ad8790edae3d
+###PATCH - update data, DONT FORGET TO COPY GENERATED KEY
+PATCH http://localhost:4004/odata/v4/CatalogService/EmployeeSet/{{empkey}}
+Content-Type: application/json
+
+{
+    "salaryAmount": 99999
+}
+
+###DELETE - Remove Data from DB
+DELETE http://localhost:4004/odata/v4/CatalogService/EmployeeSet/{{empkey}}
+
+###GET All PO
+http://localhost:4004/odata/v4/CatalogService/POSet
+###GET Single PO
+http://localhost:4004/odata/v4/CatalogService/POSet/74867AD200E41EDBA5D8B0C98DC2E052
+###GET Items Related to single order as lose coupling - $expand
+http://localhost:4004/odata/v4/CatalogService/POSet/74867AD200E41EDBA5D8B0C98DC2E052?$expand=Items
+
+
+###ONLY Work if we have COMPOSITION between entities
+###DEEP INSERT - To insert header and item together
+POST http://localhost:4004/odata/v4/CatalogService/POSet
+Content-Type: application/json
+
+{
+  "CURRENCY_code": "EUR",
+  "GROSS_AMOUNT": "6.00",
+  "NET_AMOUNT": "5.00",
+  "TAX_AMOUNT": "998.07",
+  "PO_ID": "300000003",
+  "PARTNER_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06885ACA052",
+  "LIFECYCLE_STATUS": "N",
+  "OVERALL_STATUS": "P",
+  "Items": [
+    {
+      "CURRENCY_code": "GBP",
+      "GROSS_AMOUNT": "3.00",
+      "NET_AMOUNT": "2.00",
+      "TAX_AMOUNT": "569.43",
+      "PO_ITEM_POS": 10,
+      "PRODUCT_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06B26F80052"
+    },
+    {
+      "CURRENCY_code": "GBP",
+      "GROSS_AMOUNT": "1.00",
+      "NET_AMOUNT": "855.00",
+      "TAX_AMOUNT": "162.45",
+      "PO_ITEM_POS": 20,
+      "PRODUCT_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06B26ECC052"
+    }
+  ]
+}
+
+###Calling function
+http://localhost:4004/odata/v4/CDSService/ProductViewSet
+
+###On-demand lazy loading of item data
+http://localhost:4004/odata/v4/CDSService/ProductViewSet/74867AD200E41EDBA5D8B06B26EB8052?$expand=To_Items
