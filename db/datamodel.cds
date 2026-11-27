@@ -1,6 +1,6 @@
 namespace anubhav.db;
 
-using { cuid, managed, temporal, Currency } from '@sap/cds/common';
+using { cuid, Currency } from '@sap/cds/common';
 using { anubhav.common } from './commons';
 
 context master {
