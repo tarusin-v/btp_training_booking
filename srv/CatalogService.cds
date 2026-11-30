@@ -25,6 +25,12 @@ service CatalogService @(path:'CatalogService') {
         }
         actions{
             //the system will pass the PO primary key - NODE_KEY automatically to input 
+            //the system will pass the PO primary key - NODE_KEY automatically to input
+            //Add a side-effect - A trigger on below action, require a GET call right after the data was changed
+            //                    in the backend
+            @Common.SideEffects :{
+                TargetProperties: ['GROSS_AMOUNT']
+            }
             action boost() returns POSet;
             //called by Fiori Elements when the user presses Create - bound to the collection (no key needed)
             @cds.odata.bindingparameter.collection
